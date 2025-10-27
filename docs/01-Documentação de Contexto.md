@@ -1,46 +1,45 @@
 # Introdução
+O Fundo de Garantia do Tempo de Serviço (FGTS) é um direito fundamental do trabalhador brasileiro, mas o acesso às informações sobre saldos e autorizações de saque é frequentemente dificultado por barreiras tecnológicas. O aplicativo oficial do governo, principal ferramenta de consulta, apresenta problemas crônicos de usabilidade, como lentidão, erros de carregamento e uma interface pouco intuitiva. Este cenário obriga os clientes a recorrerem a canais de atendimento manuais, como telefone e WhatsApp, gerando sobrecarga para as equipes de suporte e uma experiência fragmentada para o usuário.
 
-Texto descritivo com a visão geral do projeto abordado. Inclui o contexto, o problema, os objetivos, a justificativa e o público-alvo do projeto.
+Este projeto aborda essa lacuna desenvolvendo uma solução digital integrada, projetada para simplificar e automatizar a consulta de saldos e o gerenciamento de autorizações do FGTS. A plataforma visa eliminar a dependência do sistema governamental e dos canais de atendimento tradicionais, oferecendo uma experiência de usuário ágil, segura e centralizada. A solução atenderá tanto os clientes finais, que buscam autonomia e praticidade, quanto os administradores internos da empresa, que necessitam de ferramentas eficientes para monitorar o progresso dos cadastros e otimizar a operação.
 
 ## Problema
-Nesse momento você deve apresentar o problema que a sua aplicação deve  resolver. No entanto, não é a hora de comentar sobre a aplicação.
 
-Descreva também o contexto em que essa aplicação será usada, se  houver: empresa, tecnologias, etc. Novamente, descreva apenas o que de  fato existir, pois ainda não é a hora de apresentar requisitos  detalhados ou projetos.
+Apesar da disponibilidade do FGTS como direito trabalhista, muitos clientes enfrentam dificuldades significativas para acompanhar seus saldos e autorizações de saque de forma prática e segura. O aplicativo oficial do governo apresenta problemas de usabilidade, como lentidão, erros de carregamento e interface pouco intuitiva, o que dificulta o acesso às informações essenciais, especialmente para usuários que precisam consultar o saldo com frequência.
 
-Nesse momento, o grupo pode optar por fazer uso  de ferramentas como Design Thinking, que permite um olhar de ponta a ponta para o problema.
+Atualmente, os clientes recorrem a atendimentos presenciais ou contato por telefone/WhatsApp com a empresa para obter informações, o que gera filas, atrasos e sobrecarga para o atendimento. Além disso, a ausência de um sistema centralizado que envie notificações automáticas sobre novos saldos ou atualizações de autorização torna o acompanhamento do FGTS ineficiente e propenso a erros.
 
-> **Links Úteis**:
-> - [Objetivos, Problema de pesquisa e Justificativa](https://medium.com/@versioparole/objetivos-problema-de-pesquisa-e-justificativa-c98c8233b9c3)
-> - [Matriz Certezas, Suposições e Dúvidas](https://medium.com/educa%C3%A7%C3%A3o-fora-da-caixa/matriz-certezas-suposi%C3%A7%C3%B5es-e-d%C3%BAvidas-fa2263633655)
-> - [Brainstorming](https://www.euax.com.br/2018/09/brainstorming/)
-
+Consequentemente, os clientes enfrentam frustração e perda de tempo, enquanto a empresa tem dificuldade em monitorar os cadastros e o progresso dos usuários, o que compromete a experiência do cliente e a eficiência operacional. A falta de uma solução digital ágil e confiável para esse problema representa uma oportunidade significativa de melhoria tanto para os clientes quanto para a empresa.
 ## Objetivos
 
-Aqui você deve descrever os objetivos do trabalho indicando que o objetivo geral é desenvolver um software para solucionar o problema apresentado acima. 
+### Objetivo Geral
+- Reduzir o tempo entre a decisão do cliente de sacar e a efetivação da solicitação para poucos minutos, aumentando em 40% a taxa de conversão e diminuindo os custos operacionais por cliente.
 
-Apresente também alguns (pelo menos 2) objetivos específicos dependendo de onde você vai querer concentrar a sua prática investigativa, ou como você vai aprofundar no seu trabalho.
- 
-> **Links Úteis**:
-> - [Objetivo geral e objetivo específico: como fazer e quais verbos utilizar](https://blog.mettzer.com/diferenca-entre-objetivo-geral-e-objetivo-especifico/)
+### Objetivos Específicos
 
+- Automatizar a consulta de saldo do FGTS por meio de integração via API.
+- Implementar um fluxo autônomo de saque dentro do aplicativo.
+- Disponibilizar notificações automáticas sobre saldo disponível.
+- Permitir a escolha da conta de recebimento, inclusive via Pix.
+- Criar um programa de indicação integrado ao aplicativo.
+- Reduzir a sobrecarga de atendentes, direcionando-os apenas a casos complexos.
 ## Justificativa
+O projeto é sustentado por três pilares principais:
 
-Descreva a importância ou a motivação para trabalhar com esta aplicação que você escolheu. Indique as razões pelas quais você escolheu seus objetivos específicos ou as razões para aprofundar em certos aspectos do software.
+- **Estratégico:** o mercado de FGTS é amplo e competitivo, e uma experiência digital diferenciada garante vantagem competitiva frente a bancos digitais.  
+- **Operacional:** a automação reduzirá custos e aumentará a eficiência do processo, liberando os atendentes de tarefas repetitivas.  
+- **Social:** o acesso facilitado democratiza o uso do FGTS, beneficiando trabalhadores com menor familiaridade tecnológica.  
 
-O grupo de trabalho pode fazer uso de questionários, entrevistas e dados estatísticos, que podem ser apresentados, com o objetivo de esclarecer detalhes do problema que será abordado pelo grupo.
-
-> **Links Úteis**:
-> - [Como montar a justificativa](https://guiadamonografia.com.br/como-montar-justificativa-do-tcc/)
-
+Dessa forma, a solução proposta proporcionará maior satisfação ao cliente, redução de custos internos e aumento na taxa de conversão.
 ## Público-Alvo
+O público-alvo do aplicativo é composto por clientes da empresa que desejam acompanhar de forma prática e rápida o saldo do FGTS e sua disponibilidade para saque, sem depender de atendimentos presenciais ou do aplicativo oficial do governo, que apresenta dificuldades de uso.
+### Segmentos Principais
 
-Descreva quem serão as pessoas que usarão a sua aplicação indicando os diferentes perfis. O objetivo aqui não é definir quem serão os clientes ou quais serão os papéis dos usuários na aplicação. A ideia é, dentro do possível, conhecer um pouco mais sobre o perfil dos usuários: conhecimentos prévios, relação com a tecnologia, relações
-hierárquicas, etc.
+- **Usuários Individuais com Perfil Familiar**  
+  Indivíduos entre 30 e 40 anos, preocupados com a gestão financeira da família, que buscam acompanhar seus direitos trabalhistas de forma simples e segura.  
 
-Adicione informações sobre o público-alvo por meio de uma descrição textual, diagramas de personas e mapa de stakeholders.
+- **Administradores Internos da Empresa**  
+  Profissionais que precisam monitorar cadastros de clientes, acompanhar o progresso de autorizações e verificar dados essenciais (CPF, data de nascimento, nome completo).  
 
-> **Links Úteis**:
-> - [Público-alvo](https://blog.hotmart.com/pt-br/publico-alvo/)
-> - [Como definir o público alvo](https://exame.com/pme/5-dicas-essenciais-para-definir-o-publico-alvo-do-seu-negocio/)
-> - [Público-alvo: o que é, tipos, como definir seu público e exemplos](https://klickpages.com.br/blog/publico-alvo-o-que-e/)
-> - [Qual a diferença entre público-alvo e persona?](https://rockcontent.com/blog/diferenca-publico-alvo-e-persona/)
+- **Público Geral Conectado**  
+  Clientes com familiaridade em smartphones e apps de mensagens, que preferem receber alertas automáticos (WhatsApp ou notificações) sobre saldo disponível, evitando filas e consultas presenciais.  

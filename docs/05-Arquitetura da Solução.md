@@ -1,49 +1,139 @@
 # Arquitetura da Solução
 
-<span style="color:red">Pré-requisitos: <a href="3-Projeto de Interface.md"> Projeto de Interface</a></span>
-
-Definição de como o software é estruturado em termos dos componentes que fazem parte da solução e do ambiente de hospedagem da aplicação.
-
-![Arquitetura da Solução](img/02-mob-arch.png)
+![Arquitetura da Solução](img/arq-solucao.jpg)
 
 ## Diagrama de Classes
 
-O diagrama de classes ilustra graficamente como será a estrutura do software, e como cada uma das classes da sua estrutura estarão interligadas. Essas classes servem de modelo para materializar os objetos que executarão na memória.
-
-As referências abaixo irão auxiliá-lo na geração do artefato “Diagrama de Classes”.
-
-> - [Diagramas de Classes - Documentação da IBM](https://www.ibm.com/docs/pt-br/rational-soft-arch/9.6.1?topic=diagrams-class)
-> - [O que é um diagrama de classe UML? | Lucidchart](https://www.lucidchart.com/pages/pt/o-que-e-diagrama-de-classe-uml)
+![Diagrama de Classes](img/Diagrama_Classe.png)
 
 ## Modelo ER
 
-O Modelo ER representa através de um diagrama como as entidades (coisas, objetos) se relacionam entre si na aplicação interativa.]
-
-As referências abaixo irão auxiliá-lo na geração do artefato “Modelo ER”.
-
-> - [Como fazer um diagrama entidade relacionamento | Lucidchart](https://www.lucidchart.com/pages/pt/como-fazer-um-diagrama-entidade-relacionamento)
-
-## Esquema Relacional
-
-O Esquema Relacional corresponde à representação dos dados em tabelas juntamente com as restrições de integridade e chave primária.
- 
-As referências abaixo irão auxiliá-lo na geração do artefato “Esquema Relacional”.
-
-> - [Criando um modelo relacional - Documentação da IBM](https://www.ibm.com/docs/pt-br/cognos-analytics/10.2.2?topic=designer-creating-relational-model)
+![Modelo ER](img/Modelo_ER1.png)
 
 ## Modelo Físico
 
-Entregar um arquivo banco.sql contendo os scripts de criação das tabelas do banco de dados. Este arquivo deverá ser incluído dentro da pasta src\bd.
+```
+// ================== COLEÇÃO EMPRESA ==================
+db.createCollection("empresas")
+db.empresas.insertOne({
+  _id: ObjectId(),
+  nome: "Tech Solutions",
+  social: "Tech Solutions LTDA",
+  cnpj: "12.345.678/0001-90",
+  ramo: "Tecnologia",
+  tipo: "Privada",
+  assinatura_ativa: true,
+  email: "contato@tech.com",
+  senha: "123456",
+  endereco: {
+    rua: "Av. Paulista",
+    numero: 1000,
+    bairro: "Centro",
+    cidade: "São Paulo",
+    estado: "SP",
+    uf: "SP",
+    cep: "01310-100"
+  }
+})
 
+// ================== COLEÇÃO FUNCIONARIO ==================
+db.createCollection("funcionarios")
+db.funcionarios.insertOne({
+  _id: ObjectId(),
+  empresa_id: ObjectId("..."), // referência empresa
+  nome: "João",
+  sobrenome: "Silva",
+  data_nascimento: ISODate("1990-05-10"),
+  rg: "12.345.678-9",
+  cpf: "123.456.789-00",
+  email: "joao@tech.com",
+  senha: "senha123",
+  ctps: "1234567",
+  status: true,
+  cargo: "Gerente",
+  endereco: {
+    rua: "Rua A",
+    numero: 45,
+    bairro: "Bela Vista",
+    cidade: "São Paulo",
+    estado: "SP",
+    uf: "SP",
+    cep: "01311-000"
+  }
+})
+
+// ================== COLEÇÃO PRODUTO ==================
+db.createCollection("produtos")
+db.produtos.insertOne({
+  _id: ObjectId(),
+  empresa_id: ObjectId("..."), // referência empresa
+  nome: "Notebook Dell",
+  preco: 4500.00,
+  descricao: "Notebook i7 16GB RAM",
+  estoque: 20
+})
+
+// ================== COLEÇÃO SERVIÇO ==================
+db.createCollection("servicos")
+db.servicos.insertOne({
+  _id: ObjectId(),
+  empresa_id: ObjectId("..."), // referência empresa
+  descricao: "Manutenção de servidor",
+  data: ISODate("2025-09-28"),
+  nome_cliente: "Empresa X",
+  titulo: "Contrato de suporte"
+})
+
+// ================== COLEÇÃO VENDAS ==================
+db.createCollection("vendas")
+db.vendas.insertOne({
+  _id: ObjectId(),
+  empresa_id: ObjectId("..."),     // referência empresa
+  vendedor_id: ObjectId("..."),    // referência funcionário
+  data: ISODate("2025-09-28"),
+  valor_total: 9000.00,
+  itens: [
+    {
+      produto_id: ObjectId("..."), // referência produto
+      quantidade: 2,
+      valor: 4500.00,
+      observacao: "Entrega em 7 dias"
+    }
+  ]
+})
+```
 ## Tecnologias Utilizadas
 
-Descreva aqui qual(is) tecnologias você vai usar para resolver o seu problema, ou seja, implementar a sua solução. Liste todas as tecnologias envolvidas, linguagens a serem utilizadas, serviços web, frameworks, bibliotecas, IDEs de desenvolvimento, e ferramentas.
+## Back-end
+- **Node.js** → Plataforma para construir a API do sistema.  
+- **Express.js** → Framework para criação de rotas, middlewares e gerenciamento das requisições.  
+- **MongoDB** → Banco de dados NoSQL, ideal para lidar com dados flexíveis e de alto volume.  
+- **Mongoose** → ODM (Object Data Modeling) para modelar e validar dados no MongoDB.  
 
-Apresente também uma figura explicando como as tecnologias estão relacionadas ou como uma interação do usuário com o sistema vai ser conduzida, por onde ela passa até retornar uma resposta ao usuário.
+## Front-end (Mobile)
+- **React Native** → Framework para desenvolvimento de aplicativos móveis multiplataforma (Android e iOS).  
+- **Expo** → Ferramenta para agilizar o desenvolvimento, testes e deploy do app.  
+- **Axios / Fetch API** → Consumo da API do back-end.  
+
+## Autenticação e Segurança
+- **Firebase Authentication** → Serviço para autenticação segura de usuários (e-mail/senha, redes sociais, etc).  
+- **JWT (JSON Web Token)** → Gerenciamento de sessões e autorização no back-end.  
+- **BCrypt.js** → Criptografia de senhas (caso necessário no fluxo interno).  
+
+## Ferramentas de Desenvolvimento
+- **Visual Studio Code** → IDE principal para desenvolvimento.  
+- **Postman / Insomnia** → Testes de requisições HTTP na API.  
+- **Git & GitHub** → Controle de versão e hospedagem do código.  
 
 ## Hospedagem
 
-Explique como a hospedagem e o lançamento da plataforma foi feita.
+Front-end: Um aplicativo móvel nativo, desenvolvido em React Native. Este aplicativo é compilado e distribuído diretamente para os dispositivos dos usuários.
+
+Back-end: Um servidor que expõe uma Rest API para o aplicativo cliente.
+
+Banco de Dados: Um banco de dados nao-relacional MongoDB que armazena os dados da aplicação e se comunica com o Back-end.
+
+Serviços Auxiliares: A plataforma Firebase é utilizada para funcionalidades de apoio, como autenticação de usuários e recebimento de dados.
 
 > **Links Úteis**:
 >
@@ -54,12 +144,24 @@ Explique como a hospedagem e o lançamento da plataforma foi feita.
 
 ## Qualidade de Software
 
-Conceituar qualidade de fato é uma tarefa complexa, mas ela pode ser vista como um método gerencial que através de procedimentos disseminados por toda a organização, busca garantir um produto final que satisfaça às expectativas dos stakeholders.
+Este projeto foi desenvolvido considerando algumas características da norma **ISO/IEC 25010**, garantindo que o sistema seja confiável, seguro e fácil de evoluir.
 
-No contexto de desenvolvimento de software, qualidade pode ser entendida como um conjunto de características a serem satisfeitas, de modo que o produto de software atenda às necessidades de seus usuários. Entretanto, tal nível de satisfação nem sempre é alcançado de forma espontânea, devendo ser continuamente construído. Assim, a qualidade do produto depende fortemente do seu respectivo processo de desenvolvimento.
 
-A norma internacional ISO/IEC 25010, que é uma atualização da ISO/IEC 9126, define oito características e 30 subcaracterísticas de qualidade para produtos de software.
-Com base nessas características e nas respectivas sub-características, identifique as sub-características que sua equipe utilizará como base para nortear o desenvolvimento do projeto de software considerando-se alguns aspectos simples de qualidade. Justifique as subcaracterísticas escolhidas pelo time e elenque as métricas que permitirão a equipe avaliar os objetos de interesse.
+| Característica  | Sub-característica | Por que | Métricas de Avaliação |
+|-----------------|--------------------|---------|------------------------|
+| **Manutenibilidade** | Modificabilidade | Arquitetura em camadas (Front-end separado do Back-end) para facilitar evolução. Novas funcionalidades podem ser adicionadas ou regras alteradas sem grandes impactos. | - Tempo médio para adicionar uma funcionalidade simples<br>- Número de bugs reportados após atualizações |
+| **Confiabilidade** | Tolerância a Falhas | O sistema lida com dados financeiros e deve continuar funcionando mesmo diante de erros (ex.: saque inválido, falha de conexão). | - Percentual de requisições à API que retornam erro **5xx**<br>- Tempo Médio de Recuperação (**MTTR**) após falhas críticas |
+| **Segurança** | Integridade | A integridade dos dados (saldo, informações pessoais) deve ser preservada. Uso de modelagem relacional e validações no back-end. | - Vulnerabilidades encontradas em testes de **SQL Injection**<br>- Logs de acessos negados (tentativas de alteração sem permissão) |
+
+---
+
+## Resumo
+O projeto segue três pilares principais:  
+
+- ✅ **Fácil de evoluir (Manutenibilidade)**  
+- ✅ **Funciona mesmo em situações de erro (Confiabilidade)**  
+- ✅ **Protege os dados (Segurança)**  
+
 
 > **Links Úteis**:
 >

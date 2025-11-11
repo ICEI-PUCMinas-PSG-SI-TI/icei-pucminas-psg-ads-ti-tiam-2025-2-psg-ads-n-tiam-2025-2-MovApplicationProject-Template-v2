@@ -1,14 +1,25 @@
-
 # Metodologia
 
 <span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Documentação de Especificação</a></span>
 
 Descreva aqui a metodologia de trabalho do grupo para atacar o problema. Definições sobre os ambiente de trabalho utilizados pela  equipe para desenvolver o projeto. Abrange a relação de ambientes utilizados, a estrutura para gestão do código fonte, além da definição do processo e ferramenta através dos quais a equipe se organiza (Gestão de Times).
 
-## Relação de Ambientes de Trabalho
+### Relação de Ambientes de Trabalho
 
-Os artefatos do projeto são desenvolvidos a partir de diversas plataformas e a relação dos ambientes com seu respectivo propósito deverá ser apresentada em uma tabela que especifica que detalha Ambiente, Plataforma e Link de Acesso. 
-Nota: Vide documento modelo do estudo de caso "Portal de Notícias" e defina também os ambientes e frameworks que serão utilizados no desenvolvimento de aplicações móveis.
+O desenvolvimento do projeto ocorre em diferentes ambientes, cada um com um propósito específico.  
+A tabela abaixo apresenta os ambientes utilizados, suas respectivas plataformas e os links de acesso.  
+
+| **Ambiente**       | **Plataforma**                     | **Link de Acesso**                               | **Propósito**                                                                 |
+|---------------------|------------------------------------|-------------------------------------------------|-------------------------------------------------------------------------------|
+| **Repositório Git** | GitHub                             | [https://github.com/ICEI-PUCMinas-PSG-SI-TI/psg-ads-n-tiam-2025-2-3sletreiros](https://github.com/ICEI-PUCMinas-PSG-SI-TI/psg-ads-n-tiam-2025-2-3sletreiros) | Controle de versão e colaboração entre a equipe.                              |
+| **Gerenciamento**   | Github KanBan                    | [https://github.com/orgs/ICEI-PUCMinas-PSG-SI-TI/projects/146](https://github.com/orgs/ICEI-PUCMinas-PSG-SI-TI/projects/146) | Gestão de tarefas, backlog e acompanhamento do fluxo de desenvolvimento.      |
+| **Banco de Dados**  | Firebase (dev/prod)              | -                                               | Persistência de dados.                                                        |
+| **Ambiente Dev**    | Localhost                 | [http://localhost:3000](http://localhost:3000)  | Desenvolvimento local da aplicação.                                     |
+| **Produção**        | Servidor em nuvem (Render)     | A definir      | Ambiente final utilizado pelos usuários.                                      |
+| **Mobile (Dev)**    | React Native + Expo CLI            | Emulador Android/iOS / Expo Go                  | Desenvolvimento e testes de aplicações móveis.                                |
+| **Mobile (Prod)**   | Google Play / App Store            | A definir                               | Distribuição oficial das aplicações móveis.                                   |
+| **Documentação**    | Github                | [https://github.com/ICEI-PUCMinas-PSG-SI-TI/psg-ads-n-tiam-2025-2-3sletreiros](https://github.com/ICEI-PUCMinas-PSG-SI-TI/psg-ads-n-tiam-2025-2-3sletreiros)  | Centralização de documentos e artefatos do projeto.                           |
+
 
 ## Controle de Versão
 
@@ -18,18 +29,34 @@ foi utilizado para hospedagem do repositório.
 
 O projeto segue a seguinte convenção para o nome de branches:
 
-- `main`: versão estável já testada do software
-- `unstable`: versão já testada do software, porém instável
-- `testing`: versão em testes do software
-- `dev`: versão de desenvolvimento do software
+1. Todas as partes do nome de uma branch deve ser escrito em kebab-case (Letras minúsculas, palavras separadas por hifén).
 
-Quanto à gerência de issues, o projeto adota a seguinte convenção para
-etiquetas:
+2. Os nomes das branchs devem descrever um caminho lógico, até chegar no escopo das alterações: <objetivo_branch>/<tipo_issue>/<escopo_alteracao>/<descrição>
 
-- `documentation`: melhorias ou acréscimos à documentação
-- `bug`: uma funcionalidade encontra-se com problemas
-- `enhancement`: uma funcionalidade precisa ser melhorada
-- `feature`: uma nova funcionalidade precisa ser introduzida
+- Objetivo branch pode assumir as formas:
+  - `test`: branchs que lidam com testes de software
+  - `dev`: branchs para desenvolvimento de software
+  - `chore`: branchs para configurações internas
+
+- Tipo de issue pode assumir as formas:
+  - `feat`: desenvolvimento de novas funcionalidades
+  - `doc`: alterações, melhorias ou acréscimos à documentação
+  - `fix`: correção de bugs relacionados ao código
+  - `config`: alterações de configuração do projeto
+  - `refactor`: refatoração de código existente
+
+- Escopo refere-se ao delimitador de onde a alteração será feita. Exemplos:
+  - `controller`
+  - `interface`
+  - `service`
+
+- Descrição refere-se à uma breve explicação do que será feito. Exemplos:
+  - `user-controller`
+  - `home-page-screen`
+
+- Exemplo de comando git para criação de uma branch, seguindo esta convenção:
+  - `git checkout -b dev/feat/service/user-service`
+
 
 Discuta como a configuração do projeto foi feita na ferramenta de versionamento escolhida. Exponha como a gerência de tags, merges, commits e branchs é realizada. Discuta como a gerência de issues foi realizada.
 
@@ -48,10 +75,10 @@ Discuta como a configuração do projeto foi feita na ferramenta de versionament
 Apresente a divisão de papéis entre os membros do grupo.
 
 Exemplificação: A equipe utiliza metodologias ágeis, tendo escolhido o Scrum como base para definição do processo de desenvolvimento. A equipe está organizada da seguinte maneira:
-- Scrum Master: Felipe Domingos;
-- Product Owner: Rommel Carneiro;
-- Equipe de Desenvolvimento: Pedro Penna, Pedro Ivo, Rodrigo Richard;
-- Equipe de Design: Simone Nogueira.
+- Scrum Master: Reinato Junior
+- Product Owner: Samuel Maia;
+- Equipe de Desenvolvimento: Samuel Maia, Ricardo Araújo, Reinato Junior, Vitor Fortunato;
+- Equipe de Design: Bruna Borges, Gabriel Baumgratz;
 
 > **Links Úteis**:
 > - [11 Passos Essenciais para Implantar Scrum no seu Projeto](https://mindmaster.com.br/scrum-11-passos/)
@@ -60,28 +87,27 @@ Exemplificação: A equipe utiliza metodologias ágeis, tendo escolhido o Scrum 
 
 ### Processo
 
-Coloque  informações sobre detalhes da implementação do Scrum seguido pelo grupo. O grupo deverá fazer uso do recurso de gerenciamento de projeto oferecido pelo GitHub, que permite acompanhar o andamento do projeto, a execução das tarefas e o status de desenvolvimento da solução.
+A equipe escolheu fazer a gerência de prazos, issues, prioridade e status de tarefas através do KanBan disponibilizado pelo Github.
  
-> **Links Úteis**:
-> - [Planejamento e Gestáo Ágil de Projetos](https://pucminas.instructure.com/courses/87878/pages/unidade-2-tema-2-utilizacao-de-ferramentas-para-controle-de-versoes-de-software)
-> - [Sobre quadros de projeto](https://docs.github.com/pt/issues/organizing-your-work-with-project-boards/managing-project-boards/about-project-boards)
-> - [Project management, made simple](https://github.com/features/project-management/)
-> - [Sobre quadros de projeto](https://docs.github.com/pt/github/managing-your-work-on-github/about-project-boards)
-> - [Como criar Backlogs no Github](https://www.youtube.com/watch?v=RXEy6CFu9Hk)
-> - [Tutorial Slack](https://slack.com/intl/en-br/)
+[KanBan](https://github.com/orgs/ICEI-PUCMinas-PSG-SI-TI/projects/146/views/1)
 
 ### Ferramentas
 
 As ferramentas empregadas no projeto são:
 
-- Editor de código.
-- Ferramentas de comunicação
-- Ferramentas de desenho de tela (_wireframing_)
+- **Editor de código**: VS Code  
+- **Ferramentas de comunicação**: Microsoft Teams e WhatsApp  
+- **Ferramentas de desenho de tela (wireframing)**: Figma  
+- **Controle de versão**: Git + GitHub  
+- **Gerenciamento de dependências**: npm  
+- **Banco de dados**: Firebase  
 
-O editor de código foi escolhido porque ele possui uma integração com o sistema de versão. As ferramentas de comunicação utilizadas possuem integração semelhante e por isso foram selecionadas. Por fim, para criar diagramas utilizamos essa ferramenta por melhor captar as necessidades da nossa solução.
+O editor de código VS Code foi escolhido por permitir integração com o sistema de versão e facilitar o desenvolvimento da aplicação.  
 
-Liste quais ferramentas foram empregadas no desenvolvimento do projeto, justificando a escolha delas, sempre que possível.
- 
-> **Possíveis Ferramentas que auxiliarão no gerenciamento**: 
-> - [Slack](https://slack.com/)
-> - [Github](https://github.com/)
+As ferramentas de comunicação, como Microsoft Teams e WhatsApp, foram selecionadas para manter a equipe alinhada, permitindo troca de mensagens, chamadas e compartilhamento de arquivos.  
+
+O Figma foi utilizado para criar diagramas e protótipos de interface, ajudando a captar as necessidades da solução de forma visual.  
+
+Git + GitHub garantem controle de versão e colaboração eficiente entre os membros da equipe.  
+
+O npm gerencia as dependências do projeto, garantindo que todas as bibliotecas necessárias para o desenvolvimento com React estejam organizadas.  

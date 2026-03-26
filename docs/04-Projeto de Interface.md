@@ -1,36 +1,42 @@
 
 # Projeto de Interface
 
-<span style="color:red">Pré-requisitos: <a href="2-Especificação do Projeto.md"> Documentação de Especificação</a></span>
+O protótipo desenvolvido apresenta as principais telas e fluxos do sistema, permitindo visualizar de forma clara como o usuário interage com as funcionalidades da plataforma. O design foi estruturado para oferecer navegação simples, intuitiva e coerente com os requisitos levantados.
 
-Visão geral da interação do usuário pelas telas do sistema e protótipo interativo das telas com as funcionalidades que fazem parte do sistema (wireframes).
+As telas contemplam:
 
- Apresente as principais interfaces da plataforma. Discuta como ela foi elaborada de forma a atender os requisitos funcionais, não funcionais e histórias de usuário abordados nas <a href="2-Especificação do Projeto.md"> Documentação de Especificação</a>.
+- **Login** – autenticação do usuário para acesso seguro.  
+- **Início** – visão geral com resumo de dados e atalhos rápidos.  
+- **Agenda** – gerenciamento dos agendamentos.  
+- **Clientes** – cadastro e consulta de clientes.  
+- **Mais/ADM/Funcionario** – acesso a outros serviços, relatórios e equipe.  
+- **Cadastros** – formulários específicos para agendamento, serviços e funcionários.  
+- **Serviços e Relatórios** – listagem de serviços e geração de relatórios de histórico.  
+- **Alterar Dados** – edição de informações do usuário.  
 
 ## Diagrama de Fluxo
 
-O diagrama apresenta o estudo do fluxo de interação do usuário com o sistema interativo e  muitas vezes sem a necessidade do desenho do design das telas da interface. Isso permite que o design das interações seja bem planejado e gere impacto na qualidade no design do wireframe interativo que será desenvolvido logo em seguida.
-
-O diagrama de fluxo pode ser desenvolvido com “boxes” que possuem internamente a indicação dos principais elementos de interface - tais como menus e acessos - e funcionalidades, tais como editar, pesquisar, filtrar, configurar - e a conexão entre esses boxes a partir do processo de interação. Você pode ver mais explicações e exemplos https://www.lucidchart.com/blog/how-to-make-a-user-flow-diagram.
-
-![Exemplo de Diagrama de Fluxo](img/diagramafluxo2.jpg)
-
-As referências abaixo irão auxiliá-lo na geração do artefato “Diagramas de Fluxo”.
-
-> **Links Úteis**:
-> - [Fluxograma online: seis sites para fazer gráfico sem instalar nada | Produtividade | TechTudo](https://www.techtudo.com.br/listas/2019/03/fluxograma-online-seis-sites-para-fazer-grafico-sem-instalar-nada.ghtml)
+![Diagrama de Fluxo](./img/FluxoAgendaGlow.drawio.png)
 
 ## Wireframes
+<div style="display: flex; flex-wrap: wrap; gap: 10px;">
 
-![Exemplo de Wireframe](img/wireframe-example.png)
+  <img src="./img/Login.png" alt="Login" style="max-width: 20%; height: auto;">
+  <img src="./img/Inicio.png" alt="Início" style="max-width: 20%; height: auto;">
+  <img src="./img/Agenda.png" alt="Agenda" style="max-width: 20%; height: auto;">
 
-São protótipos usados em design de interface para sugerir a estrutura de um site web e seu relacionamentos entre suas páginas. Um wireframe web é uma ilustração semelhante do layout de elementos fundamentais na interface.
- 
-> **Links Úteis**:
-> - [Protótipos vs Wireframes](https://www.nngroup.com/videos/prototypes-vs-wireframes-ux-projects/)
-> - [Ferramentas de Wireframes](https://rockcontent.com/blog/wireframes/)
-> - [MarvelApp](https://marvelapp.com/developers/documentation/tutorials/)
-> - [Figma](https://www.figma.com/)
-> - [Adobe XD](https://www.adobe.com/br/products/xd.html#scroll)
-> - [Axure](https://www.axure.com/edu) (Licença Educacional)
-> - [InvisionApp](https://www.invisionapp.com/) (Licença Educacional)
+  <img src="./img/Clientes.png" alt="Clientes" style="max-width: 20%; height: auto;">
+  <img src="./img/Mais-ADM.png" alt="Mais-ADM" style="max-width: 20%; height: auto;">
+  <img src="./img/Cad-Servico.png" alt="Cad-Servico" style="max-width: 20%; height: auto;">
+
+  <img src="./img/Cad-Agendamento.png" alt="Cad-Agendamento" style="max-width: 20%; height: auto;">
+  <img src="./img/Cad-Funcionario.png" alt="Cad-Funcionario" style="max-width: 20%; height: auto;">
+  <img src="./img/Servicos.png" alt="Serviços" style="max-width: 20%; height: auto;">
+
+  <img src="./img/Relatorios.png" alt="Relatórios" style="max-width: 20%; height: auto;">
+  <img src="./img/Alterar-Dados.png" alt="Alterar-Dados" style="max-width: 20%; height: auto;">
+
+</div>
+
+### Protótipo Interativo
+[Clique aqui para acessar os protótipos](https://www.figma.com/design/SZaZNk9k6hhm9TGGcDOgEn/AgendaGlow?node-id=0-1&p=f)
